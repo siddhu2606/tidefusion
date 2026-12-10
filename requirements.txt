@@ -1,0 +1,3 @@
+# Convenience wrapper: installs the package (runtime deps) plus dev/test deps.
+# Source of truth for dependencies is pyproject.toml.
+-e .[dev]

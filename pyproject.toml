@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Flat layout has several top-level dirs (data, docs, tests, research_docs);
+# without this, setuptools refuses to guess and `pip install -e .` fails.
+[tool.setuptools.packages.find]
+include = ["maritime*"]
+
+[project]
+name = "maritime"
+version = "0.1.0"
+description = "Phase 1 maritime route optimizer - weather-aware, RTA-constrained joint speed+route optimization"
+requires-python = ">=3.11"
+dependencies = [
+    "xarray>=2024.0",
+    "netcdf4>=1.7",
+    "numpy>=2.0",
+    # xarray.interp needs scipy for linear interpolation, which the
+    # 0.5deg wave grid -> 0.25deg wind grid merge depends on.
+    "scipy>=1.11",
+    # >=0.7.2 is required for the CDS API that replaced the legacy service
+    # decommissioned on 2024-09-26. Older clients target a dead endpoint.
+    "cdsapi>=0.7.2",
+    # h3 v4 renamed essentially every function from v3 (geo_to_h3 ->
+    # latlng_to_cell, polyfill -> polygon_to_cells). Pinning >=4 is not
+    # optional: v3 code does not run on v4 and vice versa.
+    "h3>=4.0",
+    "shapely>=2.0",
+    "pyarrow>=15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "hypothesis>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --strict-markers"
+markers = [
+    "boundary_sensitive: depends on the UNVERIFIED Kwon sector boundaries; must be re-confirmed in Task 4 (A3) against Kwon (2008)",
+]

@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+
+# Cached ERA5 / derived grid artifacts (Task 2, Task 3) - large binaries
+data/
+*.nc
+*.grib
+*.parquet
+*.pkl
+
+# Local tooling / build output
+.claude/settings.local.json
+*.egg-info/
+node_modules/
+.next/
